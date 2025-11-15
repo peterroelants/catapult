@@ -72,7 +72,7 @@ origin_trial_tokens = [
 def _AssertIsUTF8(f):
   if isinstance(f, StringIO):
     return
-  assert f.encoding == 'utf-8'
+  assert f.encoding.lower() == 'utf-8'
 
 
 def _MinifyJS(input_js):

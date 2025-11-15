@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catapult"
+version = "0.0.0"
+description = "Chromium Catapult: tracing viewer and supporting Python libraries."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "The Catapult Authors" }]
+keywords = ["chromium", "catapult", "tracing", "trace-viewer", "performance"]
+classifiers = [
+  "License :: OSI Approved :: BSD License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent"
+]
+dependencies = [
+  "six>=1.15",
+  "beautifulsoup4>=4.8",
+  "html5lib>=1.1"
+]
+
+[project.urls]
+Homepage = "https://chromium.googlesource.com/catapult"
+Source = "https://chromium.googlesource.com/catapult"
+
+[tool.setuptools]
+include-package-data = true
+py-modules = ["tracing_project"]
+
+[tool.setuptools.packages.find]
+# Search multiple roots for packages.
+where = [
+  "tracing",
+  "third_party",
+  "common/py_vulcanize",
+  "common/py_utils",
+  "common/py_trace_event"
+]
+include = [
+  "tracing",
+  "tracing.*",
+  "tracing_build",
+  "third_party",
+  "polymer",
+  "polymer.*",
+  "py_vulcanize",
+  "py_vulcanize.*",
+  "py_utils",
+  "py_utils.*",
+  "py_trace_event",
+  "py_trace_event.*"
+]
+namespaces = false
+
+[tool.setuptools.package-data]
+# Ship all assets under the tracing package to ensure configs and resources exist.
+tracing = ["**/*"]
+tracing_build = ["**/*.html"]
+py_vulcanize = [
+  "third_party/**/*.py",
+  "third_party/**/*.c",
+  "third_party/**/*.js",
+  "third_party/**/*.css",
+  "third_party/**/*.rst",
+  "third_party/**/*.txt",
+  "third_party/**/*.png",
+  "third_party/**/PKG-INFO",
+  "README.chromium"
+]
+py_utils = [
+  "chrome_binaries.json",
+  "test_data/**/*"
+]
+"tracing.third_party" = [
+  "**/*"
+]
+polymer = ["**/*"]
+"third_party" = ["**/*"]
+
+

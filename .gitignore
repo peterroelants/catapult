@@ -9,6 +9,9 @@
 .vscode
 tags
 *,cover
+tracing/build/
+build/
+*.egg-info
 
 # Created by devil/devil/utils/update_dependencies.py.
 /out-devil-deps/
