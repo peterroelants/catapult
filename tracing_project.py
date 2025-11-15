@@ -10,7 +10,7 @@ import importlib.util as importlib_util
 
 
 def _AddToPathIfNeeded(path):
-  if path not in sys.path:
+  if os.path.isdir(path) and path not in sys.path:
     sys.path.insert(0, path)
 
 

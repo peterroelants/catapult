@@ -110,8 +110,12 @@ with open("out.html", "w") as f:
   - Confirm `tracing/third_party/gl-matrix/dist/gl-matrix-min.js` is included. It’s packaged via the `third_party` package data.
 
 ### Notes on sub‑package pyprojects
-- `common/py_vulcanize`, `common/py_utils`, and `common/py_trace_event` have minimal `pyproject.toml` files so they can be installed independently if needed.
-- Installing from the repo root (`pip install /path/to/catapult`) bundles them under the `catapult` distribution; separate installs are optional.
+- Root‑only install policy: we removed the optional sub‑package `pyproject.toml` files and the `tracing/pyproject.toml` to reduce duplication and maintenance. The root package already bundles everything.
+- If you ever need standalone installs again, re‑introduce minimal `pyproject.toml` files under:
+  - `common/py_vulcanize/`
+  - `common/py_utils/`
+  - `common/py_trace_event/`
+  - `tracing/`
 
 ### Console scripts (optional)
 - Currently, tools are invoked with `python -m ...`. If desired, console entry points (e.g., `trace2html`) can be added in the root `pyproject.toml` under `[project.scripts]`.
